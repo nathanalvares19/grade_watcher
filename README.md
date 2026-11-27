@@ -1,4 +1,4 @@
-# pulse-grades
+# Grade Watcher
 
 Get a phone notification when new grades show up on [IITH Pulse](https://pulse.iith.ac.in).
 
