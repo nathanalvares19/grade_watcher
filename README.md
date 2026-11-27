@@ -10,11 +10,3 @@ Get a phone notification when new grades show up on [IITH Pulse](https://pulse.i
 4. Keep the tab open and the laptop awake. It checks every minute and logs `graded: N`.
 
 Run `ping("test")` in the console to confirm your phone receives notifications.
-
-## How it works
-
-- Polls the same API the site uses, with the site's token from `sessionStorage`.
-- Refreshes the 15-minute access token on `401` and retries on `5xx`.
-- Notifies when the number of graded courses goes up, and notifies and stops if you get logged out.
-
-> Topic names on ntfy are public. Pick a random one and don't commit it.
