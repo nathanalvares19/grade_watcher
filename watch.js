@@ -46,10 +46,12 @@ async function check() {
     const { grades } = await r.json().catch(() => ({}));
     if (!grades)
       return ping(`Grade watcher stopped: HTTP ${r.status} (logged out?)`);
-    const n = Object.keys(grades).length;
-    if (seen !== null && n > seen) ping(`New grade out! ${n} courses graded`);
-    seen = n;
-    log("graded:", n, new Date().toLocaleTimeString());
+    const graded = Object.values(grades).filter((g) => g.letter_grade);
+    const added = seen ? graded.filter((g) => !seen.has(g.course_code)) : [];
+    if (added.length) ping(`New grade out! ${graded.length} courses graded`);
+    for (const g of added) log(`new grade: ${g.course_name} - ${g.letter_grade}`);
+    seen = new Set(graded.map((g) => g.course_code));
+    log("graded:", graded.length, new Date().toLocaleTimeString());
   } catch (e) {
     warn("retrying:", e.message);
   }
