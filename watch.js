@@ -13,7 +13,11 @@ const { log, warn } = document.body.appendChild(
 ).contentWindow.console;
 
 const ping = (body) =>
-  fetch(`https://ntfy.sh/${TOPIC}`, { method: "POST", body });
+  fetch(`https://ntfy.sh/${TOPIC}`, {
+    method: "POST",
+    body,
+    headers: { Priority: "high" },
+  });
 
 const get = () =>
   fetch(API, { headers: { Authorization: `Bearer ${token("access")}` } });
